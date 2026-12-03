@@ -1,0 +1,20 @@
+# Local MySQL for development: docker compose up -d
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: translator
+      MYSQL_USER: translator
+      MYSQL_PASSWORD: translator
+      MYSQL_ROOT_PASSWORD: translator-root
+    command: ["--character-set-server=utf8mb4"]
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysqldata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-utranslator", "-ptranslator"]
+      interval: 5s
+      retries: 20
+volumes:
+  mysqldata:
